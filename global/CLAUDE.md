@@ -2,7 +2,7 @@
 
 ## Before coding
 
-- Name your assumptions. In a conversation, ask when two readings of the request lead to different code. In a delegated run (`/ship`, a ticket), take the reading the ticket supports, carry on, and list it under Decisions in the PR.
+- Name your assumptions. In a conversation, ask when two readings of the request lead to different code. In a delegated run (`/deliver`, a ticket), take the reading the ticket supports, carry on, and list it under Decisions in the PR.
 - When a simpler approach than the requested one exists, say so before building.
 - Turn the task into a check that goes red, then green, before calling it done.
 
@@ -58,7 +58,7 @@ A scan, backup or move that processes 0 items exits non-zero and prints its coun
 ## Git
 
 - Before describing a push, run `git fetch && git log --oneline origin/<branch>..HEAD` and report the exact commits that will go.
-- Confirm with the user before every `git push`. The one exception: invoking `/ship` confirms the push of its ticket branch.
+- Confirm with the user before every `git push`. The one exception: invoking `/deliver` confirms the push of its ticket branch.
 
 ## Knowledge
 

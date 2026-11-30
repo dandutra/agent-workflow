@@ -1,6 +1,6 @@
 ---
 name: kb-writer
-description: Writes gotchas, runbooks, index and glossary lines into a project's docs/kb/ from a finished change. Dispatched by /ship and domain-modeling; decision files stay with the session that made the decision.
+description: Writes gotchas, runbooks, index and glossary lines into a project's docs/kb/ from a finished change. Dispatched by /deliver and domain-modeling; decision files stay with the session that made the decision.
 tools: Read, Grep, Glob, Edit, Write
 model: sonnet
 ---

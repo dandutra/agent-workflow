@@ -1,14 +1,14 @@
 ---
-name: ship
-description: "Ship one ticket: build it test-first, run its live check, review it at its tier, update the KB, push the branch and open the PR."
+name: deliver
+description: "Deliver one ticket: build it test-first, run its live check, review it at its tier, update the KB, push the branch and open the PR."
 disable-model-invocation: true
 argument-hint: "<issue number>"
 model: sonnet
 ---
 
-Ship ticket `#$ARGUMENTS` from a fresh branch to an open PR. Start the session with `ship <n>` (`claude --model sonnet "/ship <n>"`) so every turn stays on Sonnet, follow-ups included. The repo's `CLAUDE.md` holds its check command, test database rule and live-check commands.
+Deliver ticket `#$ARGUMENTS` from a fresh branch to an open PR. Start the session with `deliver <n>` (`claude --model sonnet "/deliver <n>"`) so every turn stays on Sonnet, follow-ups included. The repo's `CLAUDE.md` holds its check command, test database rule and live-check commands.
 
-Invoking `/ship` is the user's confirmation to push the ticket branch. It never covers `main`.
+Invoking `/deliver` is the user's confirmation to push the ticket branch. It never covers `main`.
 
 ## 1. Preflight
 

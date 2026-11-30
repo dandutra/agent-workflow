@@ -102,7 +102,7 @@ Ruling something out of scope is a scoping act, not a step on the route. When a 
 
 ## Build tickets
 
-When the destination is reached and its work splits into build tickets for `/ship`, write each with the repo's ticket form. Fill **Risks and checks**, **Live check** and **Review tier** during the grilling, while the reasoning is fresh: a risk found here becomes a test or a check, and a risk found during the build becomes a late caveat. Ask of every ticket: which env vars or secrets it adds, which external API it calls whose fake could drift, which data it could lose, and which shared resource it uses.
+When the destination is reached and its work splits into build tickets for `/deliver`, write each with the repo's ticket form. Fill **Risks and checks**, **Live check** and **Review tier** during the grilling, while the reasoning is fresh: a risk found here becomes a test or a check, and a risk found during the build becomes a late caveat. Ask of every ticket: which env vars or secrets it adds, which external API it calls whose fake could drift, which data it could lose, and which shared resource it uses.
 
 ## Invocation
 
