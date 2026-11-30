@@ -44,14 +44,20 @@ for f in "$REPO"/agents/*.md; do
 done
 chmod +x "$REPO"/hooks/*.sh "$REPO/statusline.sh"
 
-# Settings: fragment wins on its keys; hooks are replaced wholesale.
+# Settings: fragment wins on its keys. Hook groups that run a script from
+# this repo are replaced by the fragment's; groups other tools added (such
+# as harness-evals' telemetry) are kept.
 settings="$CLAUDE/settings.json"
 [ -f "$settings" ] || echo '{}' >"$settings"
 mkdir -p "$BACKUP"
 cp "$settings" "$BACKUP/settings.json"
 fragment=$(sed "s|@REPO@|$REPO|g" "$REPO/settings.fragment.json")
-jq --argjson frag "$fragment" '
-  (. * ($frag | del(.hooks))) + {hooks: $frag.hooks}
+jq --argjson frag "$fragment" --arg repo "$REPO/" '
+  ((.hooks // {})
+    | map_values(map(select(any(.hooks[]?; (.command // "") | startswith($repo)) | not)))
+    | with_entries(select(.value | length > 0))) as $kept
+  | (. * ($frag | del(.hooks)))
+  + {hooks: (reduce ($frag.hooks | to_entries[]) as $e ($kept; .[$e.key] = ((.[$e.key] // []) + $e.value)))}
   | del(.modelSettings["claude-opus-5"])
   | del(.extraKnownMarketplaces.mattpocock)
 ' "$settings" >"$settings.tmp"
