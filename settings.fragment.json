@@ -24,6 +24,12 @@
         "hooks": [
           { "type": "command", "if": "Bash(git *)", "command": "@REPO@/hooks/block-push-main.sh", "timeout": 10 }
         ]
+      },
+      {
+        "matcher": "Bash|Read|Grep|Glob",
+        "hooks": [
+          { "type": "command", "command": "@REPO@/hooks/guard-held-out.sh", "timeout": 10 }
+        ]
       }
     ],
     "Stop": [

@@ -42,6 +42,7 @@ Needs `jq`. The script is safe to re-run. It moves anything it would replace int
 |---|---|---|
 | `context-nudge.sh` | UserPromptSubmit | Once the transcript passes 150k tokens, tells Claude to offer a `/handoff` at the next break. The statusline's ctx segment turns red at the same point |
 | `block-push-main.sh` | PreToolUse (Bash) | Denies `git push` to `main` or `master` |
+| `guard-held-out.sh` | PreToolUse (Bash, Read, Grep, Glob) | Denies a call that names harness-evals' `tasks/held-out/`, which the `permissions.deny` rule misses for Bash. It catches accidents, not a path built at run time |
 | `unslop-log.sh` | Stop | Logs AI-writing tells in Claude's replies to `~/.claude/logs/unslop-hits.jsonl`. It never blocks |
 | `kb-capture.sh` | Stop (async) | Asks Jev whether a reply holds a decision or gotcha worth keeping, and appends hits to the project's gitignored `docs/kb/.inbox.md`. Off until `JEV_API_URL` and `JEV_API_KEY` are set |
 
